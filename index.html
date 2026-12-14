@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parametric Claim Checker for GenLayer</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<main>
+<section class="hero">
+<p class="eyebrow">Built by gracetyn</p>
+<h1>Parametric Claim Checker</h1>
+<p>Insurance claims turn on reading policy rules against messy real world facts. This checker asks GenLayer validators to read the policy page and the incident evidence page, apply triggers and exclusions with an LLM inside the contract, and settle APPROVED, DENIED, or PARTIAL with a payout percentage and reasoning on chain.</p>
+<div class="badges"><span>GenLayer Studio 61999</span><span>Policy plus incident AI reading</span><span>Payout percent on chain</span><span>No private key needed</span></div>
+</section>
+
+<section class="card">
+<h2>Live decisions from the contract</h2>
+<p id="liveStatus">Reading decisions from GenLayer Studio...</p>
+<div id="audits"></div>
+</section>
+
+<section class="grid">
+<article class="card">
+<h2>Assess a new claim</h2>
+<p>Fill the four inputs. The app prepares the exact <code>assess_claim</code> payload for GenLayer Studio, where validators fetch both pages and judge.</p>
+<label>Policy name<input id="policy" maxlength="80" placeholder="SkyDelay Parametric Policy"></label>
+<label>The claim<textarea id="claim" maxlength="600" placeholder="Flight arrived 6 hours 30 minutes late, claiming the fixed delay benefit"></textarea></label>
+<label>Policy page URL<input id="policyUrl" placeholder="https://..."></label>
+<label>Incident evidence URL<input id="incidentUrl" placeholder="https://..."></label>
+<button id="prepare">Prepare claim payload</button>
+<pre id="payload">Your payload will appear here.</pre>
+</article>
+<article class="card">
+<h2>How the AI decides</h2>
+<ol>
+<li>Validators independently fetch the policy page and the incident page.</li>
+<li>An LLM inside the contract applies coverage triggers, thresholds, shared cost rules, and exclusions to the incident facts.</li>
+<li>It must quote one exact phrase from each page as evidence.</li>
+<li>Validators agree on APPROVED, DENIED, or PARTIAL and on payout percent within 20 points.</li>
+<li>Verdict, payout percent, reasoning, and both quotes are stored on chain.</li>
+</ol>
+<p>This is nondeterministic AI judgement settled by consensus, the core GenLayer pattern. A normal chain cannot read a policy and an incident report and reason about whether a claim is covered.</p>
+<p>Testnet only. The contract holds no funds, pays nothing itself, and has no admin role.</p>
+</article>
+</section>
+</main>
+<script type="module" src="assets/live.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
