@@ -21,8 +21,8 @@ live demo.
 ## Live
 
 - Demo: https://commandku.github.io/parametric-claim-checker-genlayer/
-- Contract: CONTRACT_ADDRESS_PLACEHOLDER on GenLayer Studio chain 61999
-- Explorer: https://explorer-studio.genlayer.com/address/CONTRACT_ADDRESS_PLACEHOLDER
+- Contract: 0x5A4b8AB93333fAD9CC2184756418D8387bEC7d5B on GenLayer Studio chain 61999
+- Explorer: https://explorer-studio.genlayer.com/address/0x5A4b8AB93333fAD9CC2184756418D8387bEC7d5B
 
 ## How it works
 

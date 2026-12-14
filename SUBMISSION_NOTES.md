@@ -23,8 +23,8 @@ prepares new claim payloads. Built by gracetyn.
 Evidence:
 - Repo: https://github.com/commandku/parametric-claim-checker-genlayer
 - Demo: https://commandku.github.io/parametric-claim-checker-genlayer/
-- Contract: CONTRACT_ADDRESS_PLACEHOLDER on GenLayer Studio chain 61999
-- Explorer: https://explorer-studio.genlayer.com/address/CONTRACT_ADDRESS_PLACEHOLDER
+- Contract: 0x5A4b8AB93333fAD9CC2184756418D8387bEC7d5B on GenLayer Studio chain 61999
+- Explorer: https://explorer-studio.genlayer.com/address/0x5A4b8AB93333fAD9CC2184756418D8387bEC7d5B
 
 Points rationale: direct response to steward feedback, working product
 instead of a registry, visible nondeterministic AI judgement inside the
