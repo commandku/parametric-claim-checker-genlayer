@@ -30,3 +30,13 @@ Points rationale: direct response to steward feedback, working product
 instead of a registry, visible nondeterministic AI judgement inside the
 contract with explainable on chain output and seeded decisions for all
 three verdicts. Comparable accepted work scored 120 and 200 points.
+
+Quote validation update: steward review correctly identified that a
+nonempty invented quote could previously be stored. The contract now
+requires policy_quote and incident_quote to be nonempty literal substrings of the
+corresponding fetched policy and incident pages, at most 240 characters with no
+truncation. Validators independently fetch both pages and reject any
+leader quote absent from their fetched text, in addition to verdict
+agreement. Tests in tests/test_quote_validation.py prove invented
+quotes are rejected in leader and validator checks and exact quotes
+are accepted. Built by gracetyn.

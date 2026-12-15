@@ -53,6 +53,18 @@ and copy the prepared `assess_claim` payload into GenLayer Studio.
 The demo reads stored decisions live from the contract with
 `get_all_decisions`, no wallet or private key needed to view.
 
+## Quote validation
+
+Steward review found that an earlier version could store a nonempty
+quote even if that quote was absent from its source page. That is
+fixed. The leader must return policy_quote and incident_quote as nonempty literal substrings
+of the corresponding fetched policy and incident pages, at most 240 characters, with no
+truncation. Every validator independently fetches both pages and
+rejects the leader result if either quote is not a literal substring
+of the page that validator fetched, in addition to the existing
+verdict agreement check. Invented quotes therefore cannot be stored
+as exact evidence. Local proof: `python3 tests/test_quote_validation.py`.
+
 ## Safety
 
 Testnet only. The contract holds no funds, pays nothing itself, and has

@@ -16,6 +16,28 @@ MAX_REASON_CHARS = 420
 VERDICTS = ("APPROVED", "DENIED", "PARTIAL")
 
 
+def is_exact_quote(quote, page) -> bool:
+    """True only for a nonempty quote copied literally from page."""
+    if not isinstance(quote, str) or not isinstance(page, str):
+        return False
+    quote = quote.strip()
+    return 0 < len(quote) <= MAX_QUOTE_CHARS and quote in page
+
+
+def exact_quote_or_raise(quote, page, label: str) -> str:
+    """Return the stripped quote only if it appears literally in page.
+
+    Quotes are never truncated here. Truncation could turn a valid
+    quote into text that no longer proves the stored evidence.
+    """
+    if not is_exact_quote(quote, page):
+        raise gl.vm.UserError(
+            "llm " + label + " must be a nonempty literal substring "
+            "of the fetched page and at most 240 characters"
+        )
+    return quote.strip()
+
+
 class ParametricClaimChecker(gl.contract.Contract):
     """Decide parametric insurance style claims with AI consensus.
 
@@ -91,7 +113,7 @@ Rules:
 7. PARTIAL: only part of the claim is covered, for example a capped
    benefit, a shared cost rule, or only some claimed items covered.
    Payout percent between 10 and 90 matching the covered share.
-8. Quote short exact phrases from each page as evidence. Never invent quotes.
+8. Quote short exact phrases from each page as evidence. Never invent quotes. Each quote must be copied character for character from its page and be at most 240 characters.
 9. Reasoning must name the policy rule and the incident fact that decided it.
 
 Policy:
@@ -140,12 +162,14 @@ Reply as JSON with exactly these keys:
                 if not isinstance(value, str) or len(value.strip()) == 0:
                     raise gl.vm.UserError("llm " + label + " is empty")
 
+            policy_quote = exact_quote_or_raise(policy_quote, policy_page, "policy_quote")
+            incident_quote = exact_quote_or_raise(incident_quote, incident_page, "incident_quote")
             return {
                 "verdict": verdict,
                 "payout_percent": percent,
                 "reasoning": reasoning.strip()[:MAX_REASON_CHARS],
-                "policy_quote": policy_quote.strip()[:MAX_QUOTE_CHARS],
-                "incident_quote": incident_quote.strip()[:MAX_QUOTE_CHARS],
+                "policy_quote": policy_quote,
+                "incident_quote": incident_quote,
             }
 
         def validator_fn(leader_result) -> bool:
@@ -155,6 +179,15 @@ Reply as JSON with exactly these keys:
             if not isinstance(leader_data, dict):
                 return False
             if leader_data.get("verdict") not in VERDICTS:
+                return False
+            try:
+                validator_policy_page = fetch(policy_url, "policy")
+                validator_incident_page = fetch(incident_url, "incident")
+                if not is_exact_quote(leader_data.get("policy_quote"), validator_policy_page):
+                    return False
+                if not is_exact_quote(leader_data.get("incident_quote"), validator_incident_page):
+                    return False
+            except Exception:
                 return False
             try:
                 own_data = leader_fn()

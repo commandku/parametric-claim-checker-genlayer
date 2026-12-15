@@ -22,3 +22,14 @@ Guardrails: both pages and the claim text are treated as untrusted data,
 instructions inside them are ignored, quotes must be exact, verdict and
 percent combinations are validated in contract code, page reads are
 capped, and the contract never moves money.
+
+## Quote validation guardrail
+
+The leader validates each quote after stripping whitespace: nonempty,
+at most 240 characters, never truncated, and present as a literal
+substring of the exact page text it fetched. Validators do not trust
+the leader quotes. Each validator independently fetches the
+policy and incident pages and checks policy_quote and incident_quote against its own fetched text before
+applying the existing verdict agreement check. A quote absent from
+the corresponding fetched page makes the validator return false, so
+unsupported quotes cannot reach storage as exact evidence.
