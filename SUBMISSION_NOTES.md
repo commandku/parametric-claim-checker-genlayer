@@ -23,8 +23,8 @@ prepares new claim payloads. Built by gracetyn.
 Evidence:
 - Repo: https://github.com/commandku/parametric-claim-checker-genlayer
 - Demo: https://commandku.github.io/parametric-claim-checker-genlayer/
-- Contract: 0x5A4b8AB93333fAD9CC2184756418D8387bEC7d5B on GenLayer Studio chain 61999
-- Explorer: https://explorer-studio.genlayer.com/address/0x5A4b8AB93333fAD9CC2184756418D8387bEC7d5B
+- Contract: 0xc54B24074D23Af0929dCC43d812e5378607c5Adb on GenLayer Studio chain 61999
+- Explorer: https://explorer-studio.genlayer.com/address/0xc54B24074D23Af0929dCC43d812e5378607c5Adb
 
 Points rationale: direct response to steward feedback, working product
 instead of a registry, visible nondeterministic AI judgement inside the
@@ -40,3 +40,9 @@ leader quote absent from their fetched text, in addition to verdict
 agreement. Tests in tests/test_quote_validation.py prove invented
 quotes are rejected in leader and validator checks and exact quotes
 are accepted. Built by gracetyn.
+
+Quote validation redeploy: contract 0xc54B24074D23Af0929dCC43d812e5378607c5Adb,
+deploy tx 0x450d2b072c62332f0750fbfaaf63b95117dd2e404e36dc0e279dbc63a8a23598.
+Three seeded decisions verified by live read: SkyDelay APPROVED 100,
+GadgetGuard DENIED 0, EventRain PARTIAL 50, with quotes present as
+literal substrings of their policy and incident pages.
